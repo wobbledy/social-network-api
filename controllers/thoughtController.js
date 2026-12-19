@@ -74,8 +74,8 @@ const thoughtController = {
         return;
       }
       // Remove the thought's id from the associated user's thoughts array field
-      const user = await User.findByIdAndUpdate(
-        thought.userId,
+      const user = await User.findOneAndUpdate(
+        { thoughts: thought._id },
         { $pull: { thoughts: thought._id } },
         { new: true }
       );
